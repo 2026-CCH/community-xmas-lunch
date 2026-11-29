@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CCL 2026 — Community Christmas Lunch</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* ==========================================================================
+       GLOBAL DESIGN TOKENS & TYPOGRAPHY (Optimised for Google Sites <iframe> fit)
+       - Font: Arial strictly throughout
+       - Text colour: Pure Black (#000000) except white highlight title in Section 6
+       - Section Headings: 24px, Bold, ALL CAPS, Centre-Aligned
+       - Body & Controls: 12.5px with compact 1.32 line spacing
+       - Background: 3-tone vertical gradient (#f1cf42 -> #fff4de -> #f1cf42)
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+      font-family: Arial, sans-serif !important;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 12.5px;
+      height: auto;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif !important;
+      font-size: 12.5px !important;
+      line-height: 1.32 !important;
+      color: #000000 !important;
+      background: linear-gradient(180deg, #f1cf42 0%, #fff4de 50%, #f1cf42 100%);
+      background-attachment: scroll;
+      min-height: auto;
+      height: auto;
+      overflow-x: hidden;
+    }
+
+    /* Section Headings: Compact 24px, Bold, ALL CAPS, Centre-Aligned for iframe fit */
+    .section-title {
+      font-family: Arial, sans-serif !important;
+      font-size: 24px !important;
+      font-weight: bold !important;
+      text-transform: uppercase !important;
+      text-align: center !important;
+      line-height: 1.15 !important;
+      color: #ffffff !important;
+      letter-spacing: 0.02em;
+      margin: 0 auto 10px auto;
+      padding: 4px 14px;
+      border-radius: 8px;
+      border: 1.5px solid #000000;
+      background-color: #262626;
+      display: block;
+      width: fit-content;
+      max-width: 100%;
+    }
+
+    .section-title,
+    .section-title * {
+      color: #ffffff !important;
+    }
+
+    /* Section-specific title highlight blocks */
+    .title-highlight-s1 {
+      background-color: #568a20 !important;
+    }
+
+    .title-highlight-s2 {
+      background-color: #fa8702 !important;
+      box-shadow: 0 4px 0 #4a7ff7;
+    }
+
+    .title-highlight-s3 {
+      background-color: #c40505 !important;
+    }
+
+    .title-highlight-s4 {
+      background-color: #b4634b !important;
+    }
+
+    .title-highlight-s5 {
+      background-color: #8c52ff !important;
+    }
+
+    .title-highlight-s6 {
+      background-color: #262626 !important;
+      border-color: #262626 !important;
+    }
+    /* Enforce compact 12.5px and 1.32 line spacing strictly on all body, form controls, labels, buttons, tables */
+    p, span, div, li, a, label, input, select, textarea, button, th, td, strong, em, small, code {
+      font-family: Arial, sans-serif !important;
+      font-size: 12.5px !important;
+      line-height: 1.32 !important;
+    }
+
+    p, span, div, li, a, label, input, select, textarea, button, th, td, strong, em, small, code {
+      color: #000000;
+    }
+
+    /* Main Container capped at 1920px */
+    .page-wrapper {
+      width: 100%;
+      max-width: 1920px;
+      margin: 0 auto;
+    }
+    /* Header proportional to 1920 x 672 px (capped for compact iframe height) */
+    .header-banner-frame {
+      width: 100%;
+      max-width: 1920px;
+      aspect-ratio: 1920 / 672;
+      max-height: 360px;
+      position: relative;
+      overflow: hidden;
+      background-color: #f1cf42;
+      border-bottom: 2px solid #000000;
+    }
+
+    .header-banner-frame img,
+    .header-banner-frame svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Desktop compact max-height for Sections 1 through 5 to fit Google Sites iframe */
+    @media (min-width: 768px) {
+      .bounded-section {
+        max-height: 360px;
+        overflow-y: auto;
+      }
+    }
+
+    /* Mobile devices (320px — 576px): fluid auto height and vertical stacking */
+    @media (max-width: 767px) {
+      .bounded-section {
+        max-height: none;
+        height: auto;
+      }
+    }
+
+    /* Subtle scrollbar for bounded desktop sections if content expands */
+    .bounded-section::-webkit-scrollbar {
+      width: 6px;
+    }
+    .bounded-section::-webkit-scrollbar-track {
+      background: rgba(255, 244, 222, 0.5);
+    }
+    .bounded-section::-webkit-scrollbar-thumb {
+      background: rgba(0, 0, 0, 0.35);
+      border-radius: 9999px;
+    }
+
+    /* Card surface styling harmonised with the warm gradient */
+    .warm-card {
+      background-color: rgba(255, 255, 255, 0.74);
+      border: 1.5px solid #000000;
+      border-radius: 12px;
+      transition: background-color 0.15s ease;
+    }
+
+    .warm-card:hover {
+      background-color: rgba(255, 255, 255, 0.92);
+    }
+
+    /* Interactive controls — compact padding for iframe fit */
+    .ccl-input,
+    .ccl-select,
+    .ccl-textarea {
+      background-color: #ffffff;
+      border: 1.5px solid #000000;
+      border-radius: 6px;
+      padding: 5px 8px;
+      width: 100%;
+      outline: none;
+    }
+
+    .ccl-input:focus,
+    .ccl-select:focus,
+    .ccl-textarea:focus {
+      box-shadow: 0 0 0 2px #000000;
+    }
+
+    .ccl-btn {
+      background-color: #f1cf42;
+      border: 2px solid #000000;
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-weight: bold;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .ccl-btn:hover {
+      background-color: #fff4de;
+    }
+
+    .ccl-btn:active {
+      transform: translateY(1px);
+    }
+
+    #submitPledgeBtn {
+      background-color: #4a7ff7 !important;
+      color: #ffffff !important;
+    }
+
+    #submitPledgeBtn:hover {
+      background-color: #366be3 !important;
+    }
+
+    .ccl-btn-secondary {
+      background-color: #ffffff;
+      border: 1.5px solid #000000;
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-weight: bold;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    .ccl-btn-secondary:hover {
+      background-color: #fff4de;
+    }
+
+    /* Footer strict max-height 100px for compact iframe fit */
+    .ccl-footer {
+      border-top: 2px solid #000000;
+      background-color: rgba(241, 207, 66, 0.88);
+    }
+
+    @media (min-width: 640px) {
+      .ccl-footer {
+        max-height: 100px;
+        height: 100px;
+      }
+    }
+
+    /* Responsive table stacking on small devices (320px — 576px) */
+    @media (max-width: 640px) {
+      .responsive-table thead {
+        display: none;
+      }
+      .responsive-table,
+      .responsive-table tbody,
+      .responsive-table tr,
+      .responsive-table td {
+        display: block;
+        width: 100%;
+      }
+      .responsive-table tr {
+        margin-bottom: 14px;
+        border: 1.5px solid #000000;
+        border-radius: 10px;
+        background-color: rgba(255, 255, 255, 0.9);
+        padding: 10px;
+      }
+      .responsive-table td {
+        padding: 6px 0;
+        border: none !important;
+        text-align: left !important;
+      }
+      .responsive-table td::before {
+        content: attr(data-label);
+        font-weight: bold;
+        display: block;
+        margin-bottom: 3px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrapper">
+    <!-- ========================================================================
+         HEADER BANNER (1920 x 672 px aspect ratio, capped for Google Sites)
+         ======================================================================== -->
+    <header class="header-banner-frame" aria-label="Community Christmas Lunch 2026 Banner">
+      <svg
+        id="defaultHeaderSvg"
+        viewBox="0 0 1920 672"
+        width="1920"
+        height="672"
+        xmlns="http://www.w3.org/2000/svg"
+        role="img"
+        aria-label="Community Christmas Lunch — Become a partner — food donations"
+      >
+        <defs>
+          <pattern id="treeTessellation" x="0" y="0" width="96" height="96" patternUnits="userSpaceOnUse">
+            <rect width="96" height="96" fill="#eb9fc1" />
+            <polygon points="48,4 78,44 62,44 86,74 66,74 92,96 4,96 30,74 10,74 34,44 18,44" fill="#d9383a" />
+            <polygon points="0,0 32,0 16,22" fill="#d9383a" />
+            <polygon points="64,0 96,0 80,22" fill="#d9383a" />
+          </pattern>
+        </defs>
+        <rect width="1920" height="672" fill="url(#treeTessellation)" />
+        <rect x="256" y="106" width="1408" height="460" fill="#ffffff" />
+        <text x="320" y="218" fill="#000000" font-family="Arial, sans-serif" font-size="82">Community</text>
+        <text x="320" y="308" fill="#000000" font-family="Arial, sans-serif" font-size="82">Christmas Lunch</text>
+        <text x="320" y="458" fill="#000000" font-family="Arial, sans-serif" font-size="42" font-weight="bold">Become a partner — food donations</text>
+        <text x="1600" y="192" fill="#000000" font-family="Arial, sans-serif" font-size="28" font-weight="bold" text-anchor="end">Castlemaine Town Hall</text>
+        <text x="1600" y="232" fill="#000000" font-family="Arial, sans-serif" font-size="28" font-weight="bold" text-anchor="end">Friday 25 December 2026</text>
+        <text x="1600" y="272" fill="#000000" font-family="Arial, sans-serif" font-size="28" font-weight="bold" text-anchor="end">12:30 pm — 2:30 pm</text>
+      </svg>
+      <img
+        id="customHeaderImg"
+        src="watermarked_img_12367880384209682487.jpg"
+        alt="Community Christmas Lunch — Castlemaine Town Hall, Friday 25 December 2026, 12:30 pm — 2:30 pm"
+        class="absolute inset-0 w-full h-full object-cover"
+        onerror="this.style.display='none';"
+      />
+    </header>
+
+    <!-- ========================================================================
+         MAIN CONTENT FLOW (Sections 1 to 7) — Compact spacing for Google Sites
+         ======================================================================== -->
+    <main class="w-full px-3 sm:px-6 lg:px-10 py-3.5 space-y-3.5">
+
+      <!-- ======================================================================
+           SECTION 1 — COMMUNITY CHRISTMAS LUNCH
+           ====================================================================== -->
+      <section id="section-1" class="bounded-section warm-card p-3.5 sm:p-4">
+        <h2 class="section-title title-highlight-s1">COMMUNITY CHRISTMAS LUNCH</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+          <div class="p-2.5 bg-white/85 border border-black rounded-lg text-center">
+            <p class="font-bold mb-0.5 text-center">Community Christmas Lunch — 7th year in a row since 2020.</p>
+            <p class="m-0 text-center">Bringing neighbours together in Castlemaine for a welcoming festive celebration every year.</p>
+          </div>
+          <div class="p-2.5 bg-white/85 border border-black rounded-lg text-center">
+            <p class="font-bold mb-0.5 text-center">Numbers of meals will be served — Estimating 250+ meals.</p>
+            <p class="m-0 text-center">Hundreds of freshly prepared Christmas meals will be served to locals and visitors alike.</p>
+          </div>
+          <div class="p-2.5 bg-white/85 border border-black rounded-lg text-center">
+            <p class="font-bold mb-0.5 text-center">Dining Cost — FREE.</p>
+            <p class="m-0 text-center">Every guest can enjoy a full festive feast at zero cost in an inclusive environment.</p>
+          </div>
+          <div class="p-2.5 bg-white/85 border border-black rounded-lg text-center">
+            <p class="font-bold mb-0.5 text-center">Numbers of Volunteers — 50+ = 370 volunteering hours.</p>
+            <p class="m-0 text-center">Dedicated community volunteers power kitchen preparation, hospitality service, and friendly table hosting.</p>
+          </div>
+          <div class="p-2.5 bg-white/85 border border-black rounded-lg text-center">
+            <p class="font-bold mb-0.5 text-center">Dietary &amp; Cultural Needs — Vegetarians, vegans, gluten/dairy intolerant, allergy-friendly meals and much more.</p>
+            <p class="m-0 text-center">Inclusive menus ensure every guest enjoys safe, nourishing, and delicious festive dishes.</p>
+          </div>
+          <div class="p-2.5 bg-white/85 border border-black rounded-lg text-center">
+            <p class="font-bold mb-0.5 text-center">Secondary Services — Free produce, surplus food and pre-packed meals, Castlemaine Safe Space, kids’ corner + much more.</p>
+            <p class="m-0 text-center">Guests can also access take-home hampers, family activities, and welcoming community support services.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+           SECTION 2 — WHY DONATE
+           ====================================================================== -->
+      <section id="section-2" class="bounded-section warm-card p-3.5 sm:p-4">
+        <h2 class="section-title title-highlight-s2">WHY DONATE</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+          <div class="p-2.5 bg-white/85 border border-black rounded-lg text-center">
+            <p class="font-bold mb-0.5 text-center">Why Donate — Make a tangible impact — fight food insecurity, cut waste, and strengthen local community ties.</p>
+            <p class="m-0 text-center">Your contribution directly supports neighbours in need during the festive season.</p>
+          </div>
+          <div class="p-2.5 bg-white/85 border border-black rounded-lg text-center">
+            <p class="font-bold mb-0.5 text-center">Share the Love — Small donations from different hospitality businesses can make a huge impact.</p>
+            <p class="m-0 text-center">Collective generosity across local kitchens turns modest pledges into a memorable community feast.</p>
+          </div>
+          <div class="p-2.5 bg-white/85 border border-black rounded-lg text-center">
+            <p class="font-bold mb-0.5 text-center">Reciprocity — Build community goodwill and loyalty.</p>
+            <p class="m-0 text-center">Supporting local initiatives demonstrates genuine care for the Castlemaine residents who support your venue year-round.</p>
+          </div>
+          <div class="p-2.5 bg-white/85 border border-black rounded-lg text-center">
+            <p class="font-bold mb-0.5 text-center">Engagement — Hospitality partner-driven donation effort — could improve employees’ satisfaction.</p>
+            <p class="m-0 text-center">Involving your team in community giving fosters pride, purpose, and workplace camaraderie.</p>
+          </div>
+          <div class="p-2.5 bg-white/85 border border-black rounded-lg text-center sm:col-span-2 lg:col-span-2">
+            <p class="font-bold mb-0.5 text-center">Sustainability — An opportunity for businesses to reduce seasonal food waste by redistributing safe surplus food.</p>
+            <p class="m-0 text-center">Redirect quality ingredients and surplus stock into wholesome meals rather than landfill.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+           SECTION 3 — OUR APPEAL
+           ====================================================================== -->
+      <section id="section-3" class="bounded-section warm-card p-3.5 sm:p-4">
+        <h2 class="section-title title-highlight-s3">OUR APPEAL</h2>
+        <p class="font-bold mb-2.5 text-center">Our Appeal — Fulfil all items from our wish list by hospitality partners.</p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+          <div class="p-2.5 bg-white/85 border border-black rounded-lg text-center">
+            <p class="font-bold mb-1 text-center">Sundry + Pantry Items</p>
+            <p class="m-0 text-center">Sundry + Pantry Items — Catering supplies, food storage, takeaway containers &amp; other disposable supplies, dry goods, cooking basics, nuts and grains, and alternative milk.</p>
+          </div>
+          <div class="p-2.5 bg-white/85 border border-black rounded-lg text-center">
+            <p class="font-bold mb-1 text-center">Food — Raw Ingredients</p>
+            <p class="m-0 text-center">Food — Raw Ingredients — Salad greens, meats, and restaurant surplus.</p>
+          </div>
+          <div class="p-2.5 bg-white/85 border border-black rounded-lg text-center">
+            <p class="font-bold mb-1 text-center">Food — Ready to Eat</p>
+            <p class="m-0 text-center">Food — Ready to Eat — Bread, dairy products, condiments, vegetarian alternatives, dressings, cooked meals, dips/salsa, and restaurant surplus.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+           SECTION 4 — IMPORTANT NOTES
+           ====================================================================== -->
+      <section id="section-4" class="bounded-section warm-card p-3.5 sm:p-4">
+        <h2 class="section-title title-highlight-s4">IMPORTANT NOTES</h2>
+
+        <!-- Display area -->
+        <div id="importantNotesDisplay" class="min-h-[72px] w-full bg-white/65 border border-dashed border-black rounded-lg p-2.5 flex items-center justify-center">
+          <img id="importantNotesImage" src="" alt="Important Note" class="hidden max-h-[240px] w-auto max-w-full object-contain rounded-lg border border-black" />
+        </div>
+      </section>
+
+      <!-- ======================================================================
+           SECTION 5 — HOW TO DONATE
+           5 clearly labelled blocks 01 to 05, 20-25 words each, stacked on mobile
+           ====================================================================== -->
+      <section id="section-5" class="bounded-section warm-card p-3.5 sm:p-4">
+        <h2 class="section-title title-highlight-s5">HOW TO DONATE</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+          <div class="p-2.5 bg-white/85 border border-black rounded-lg flex flex-col justify-between">
+            <div>
+              <p class="font-bold mb-1">01 — Decision</p>
+              <p class="m-0">Browse the live Google Sheet wish list and select items that align with your kitchen’s capacity, stock, and festive gifting ability.</p>
+            </div>
+          </div>
+          <div class="p-2.5 bg-white/85 border border-black rounded-lg flex flex-col justify-between">
+            <div>
+              <p class="font-bold mb-1">02 — Fill Out the List</p>
+              <p class="m-0">Enter your pledged quantities on the wish list, choosing whether ready-to-eat items are supplied prepared or as raw ingredients.</p>
+            </div>
+          </div>
+          <div class="p-2.5 bg-white/85 border border-black rounded-lg flex flex-col justify-between">
+            <div>
+              <p class="font-bold mb-1">03 — Delivery Method</p>
+              <p class="m-0">Choose your preferred handover option, date, and time — either direct drop-off at Castlemaine Town Hall or volunteer pick-up.</p>
+            </div>
+          </div>
+          <div class="p-2.5 bg-white/85 border border-black rounded-lg flex flex-col justify-between">
+            <div>
+              <p class="font-bold mb-1">04 — Submit</p>
+              <p class="m-0">Complete your contact details and submit your pledge; your selection generates an immediate confirmation email to coordinate with our kitchen team.</p>
+            </div>
+          </div>
+          <div class="p-2.5 bg-white/85 border border-black rounded-lg flex flex-col justify-between">
+            <div>
+              <p class="font-bold mb-1">05 — Confirmation</p>
+              <p class="m-0">Receive your itemised pledge summary via email, and contact our team anytime if you need to adjust quantities or timings.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+           SECTION 6 — OUR WISH LIST
+           Live Google Sheet Sync + Interactive Wish List (Sundry, Menu & Special)
+           ====================================================================== -->
+      <section id="section-6" class="warm-card p-3.5 sm:p-4">
+        <div class="mb-2.5 text-center">
+          <h2 class="section-title title-highlight-s6 mb-1.5">OUR WISH LIST</h2>
+          <p class="m-0">Tick an item or enter a pledge quantity and select your handover schedule below — live updates reflect current items from the wish list.</p>
+        </div>
+
+        <!-- Sub-section A — Sundry and Pantry Items -->
+        <div class="mb-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2 pb-1.5 border-b-2 border-black">
+            <h3 class="font-bold m-0">SUB-SECTION A — SUNDRY AND PANTRY ITEMS</h3>
+            <span>Drop-off at Castlemaine Community House (CCH) or Castlemaine Town Hall</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="responsive-table w-full border-collapse bg-white/90 border border-black rounded-lg overflow-hidden">
+              <thead>
+                <tr class="bg-[#f1cf42] border-b-2 border-black text-left">
+                  <th class="p-2 border-r border-black w-14 text-center">Select</th>
+                  <th class="p-2 border-r border-black">Item Name</th>
+                  <th class="p-2 border-r border-black">Quantity Needed</th>
+                  <th class="p-2 border-r border-black">Status</th>
+                  <th class="p-2 border-r border-black w-28">Your Pledge Qty</th>
+                  <th class="p-2">Handover / Drop-Off Schedule</th>
+                </tr>
+              </thead>
+              <tbody id="sundryTableBody">
+                <!-- Populated dynamically by JavaScript -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Sub-section B — Menu Items -->
+        <div class="mb-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2 pb-1.5 border-b-2 border-black">
+            <h3 class="font-bold m-0">SUB-SECTION B — MENU ITEMS</h3>
+            <span>Choose Ready to Serve or Raw Ingredients — Drop Off at Town Hall or Pick Up by Volunteers</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="responsive-table w-full border-collapse bg-white/90 border border-black rounded-lg overflow-hidden">
+              <thead>
+                <tr class="bg-[#f1cf42] border-b-2 border-black text-left">
+                  <th class="p-2 border-r border-black w-14 text-center">Select</th>
+                  <th class="p-2 border-r border-black">Item Name</th>
+                  <th class="p-2 border-r border-black">Quantity Needed</th>
+                  <th class="p-2 border-r border-black">Status</th>
+                  <th class="p-2 border-r border-black w-28">Your Pledge Qty</th>
+                  <th class="p-2 border-r border-black">Preparation Option</th>
+                  <th class="p-2">Handover / Drop-Off or Pick-Up Schedule</th>
+                </tr>
+              </thead>
+              <tbody id="menuTableBody">
+                <!-- Populated dynamically by JavaScript -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Sub-section C — Other & Seasonal Surplus -->
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2 pb-1.5 border-b-2 border-black">
+            <h3 class="font-bold m-0">SUB-SECTION C — OTHER &amp; SEASONAL SURPLUS</h3>
+            <span>Direct coordination with our Kitchen Supervisor</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+            <div class="p-2.5 bg-[#fff4de] border-2 border-black rounded-lg flex flex-col justify-between gap-2">
+              <div>
+                <p class="font-bold mb-0.5">Other</p>
+                <p class="m-0">Other — Please contact Yvonne regarding serving sizes and quantity.</p>
+              </div>
+              <div>
+                <a href="mailto:xmaslunch@cch.org.au?subject=CCL%202026%20%E2%80%94%20Other%20Donation%20Enquiry" class="ccl-btn-secondary">
+                  Contact Yvonne — xmaslunch@cch.org.au
+                </a>
+              </div>
+            </div>
+
+            <div class="p-2.5 bg-[#fff4de] border-2 border-black rounded-lg flex flex-col justify-between gap-2">
+              <div>
+                <p class="font-bold mb-0.5">Seasonal Surplus</p>
+                <p class="m-0">Seasonal Surplus — Please contact Yvonne directly.</p>
+              </div>
+              <div>
+                <a href="mailto:xmaslunch@cch.org.au?subject=CCL%202026%20%E2%80%94%20Seasonal%20Surplus%20Donation" class="ccl-btn-secondary">
+                  Contact Yvonne — xmaslunch@cch.org.au
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+           SECTION 7 — SUBMIT
+           Donor Contact Details, 500-Word Note Cap, Mailto & Thank You Screen
+           ====================================================================== -->
+      <section id="section-7" class="warm-card p-3.5 sm:p-4">
+        <h2 class="section-title">SUBMIT</h2>
+
+        <!-- Live Pledge Summary Banner -->
+        <div id="livePledgeBar" class="mb-3 p-2.5 bg-[#fff4de] border border-black rounded-lg">
+          <p class="font-bold mb-0.5">Current Pledge Selection Summary</p>
+          <p id="livePledgeSummaryText" class="m-0">No wish list items selected yet — tick an item or enter a pledge quantity in Section 6 above to include items in your submission.</p>
+        </div>
+
+        <!-- Validation / Feedback Message Box (No alert() used) -->
+        <div id="formFeedbackBox" class="hidden mb-3 p-2.5 bg-white border-2 border-black rounded-lg"></div>
+
+        <!-- Donation Submission Form -->
+        <form id="pledgeForm" novalidate class="space-y-2.5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label for="donorBusinessName" class="block font-bold mb-0.5">Business Name *</label>
+              <input type="text" id="donorBusinessName" name="donorBusinessName" required class="ccl-input" placeholder="e.g., Castlemaine Bakehouse" />
+            </div>
+
+            <div>
+              <label for="donorPersonName" class="block font-bold mb-0.5">Contact Person’s Name *</label>
+              <input type="text" id="donorPersonName" name="donorPersonName" required class="ccl-input" placeholder="e.g., Alex Morgan" />
+            </div>
+
+            <div>
+              <label for="donorPhone" class="block font-bold mb-0.5">Phone Number *</label>
+              <input type="tel" id="donorPhone" name="donorPhone" required class="ccl-input" placeholder="e.g., 0400 123 456" />
+            </div>
+
+            <div>
+              <label for="donorEmail" class="block font-bold mb-0.5">Email Address *</label>
+              <input type="email" id="donorEmail" name="donorEmail" required class="ccl-input" placeholder="e.g., alex@castlemainebakehouse.com.au" />
+            </div>
+          </div>
+
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-0.5">
+              <label for="donorNotes" class="font-bold">Notes (Maximum 500 words)</label>
+              <span id="wordCountDisplay" class="font-bold">0 / 500 words</span>
+            </div>
+            <textarea id="donorNotes" name="donorNotes" rows="3" class="ccl-textarea" placeholder="Include any dietary details, packaging notes, or preferred contact instructions..."></textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 pt-0.5">
+            <button type="submit" id="submitPledgeBtn" class="ccl-btn">
+              Submit Donation Pledge
+            </button>
+            <button type="button" id="resetPledgeFormBtn" class="ccl-btn-secondary">
+              Clear Form
+            </button>
+          </div>
+        </form>
+
+        <!-- ====================================================================
+             THANK YOU CONFIRMATION VIEW (Displayed after submission)
+             ==================================================================== -->
+        <div id="thankYouConfirmation" class="hidden mt-4 p-3.5 sm:p-4 bg-white border-2 border-black rounded-lg space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-black pb-2">
+            <h3 class="font-bold m-0">DONATION PLEDGE CONFIRMATION — CCL 2026</h3>
+            <span class="px-2.5 py-0.5 bg-[#f1cf42] border border-black rounded font-bold">Confirmed</span>
+          </div>
+
+          <p class="m-0 font-bold">
+            Thank you for your generous donation to 2026 Castlemaine Community Christmas Lunch. Please see below an itemised list of donations you have pledged, and a confirmation of the pick-up / drop-off time you have selected.
+          </p>
+
+          <!-- Donor Details Summary -->
+          <div id="confirmedDonorDetails" class="p-2.5 bg-[#fff4de] border border-black rounded-lg space-y-0.5"></div>
+
+          <!-- Itemised List of Pledged Donations -->
+          <div class="overflow-x-auto">
+            <table class="responsive-table w-full border-collapse border border-black">
+              <thead>
+                <tr class="bg-[#f1cf42] border-b border-black text-left">
+                  <th class="p-2 border-r border-black">Category</th>
+                  <th class="p-2 border-r border-black">Item</th>
+                  <th class="p-2 border-r border-black">Pledged Qty</th>
+                  <th class="p-2 border-r border-black">Preparation</th>
+                  <th class="p-2">Selected Handover Schedule</th>
+                </tr>
+              </thead>
+              <tbody id="confirmedItemsBody"></tbody>
+            </table>
+          </div>
+
+          <!-- Email Copy & Direct Mailto Actions -->
+          <div class="flex flex-wrap items-center gap-2.5 pt-1">
+            <a id="sendDonorReceiptLink" href="#" class="ccl-btn">
+              Send Confirmation Copy to My Email
+            </a>
+            <a id="reopenKitchenMailtoLink" href="#" class="ccl-btn-secondary">
+              Re-open Email to Kitchen Supervisor (xmaslunch@cch.org.au)
+            </a>
+            <button type="button" id="copyConfirmationBtn" class="ccl-btn-secondary">
+              Copy Itemised Summary
+            </button>
+          </div>
+          <p id="copyFeedbackText" class="hidden m-0 font-bold">Confirmation details copied to clipboard.</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- ========================================================================
+         FOOTER — Max-height 100 px
+         Left half: left-aligned enquiries | Right half: right-aligned CCH links
+         ======================================================================== -->
+    <footer class="ccl-footer w-full px-3 sm:px-6 lg:px-10 py-2.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+      <!-- Left Half: Left-Aligned -->
+      <div class="w-full sm:w-1/2 text-left space-y-1">
+        <p class="m-0 font-bold">
+          For any enquiries please contact Yvonne Tang, Kitchen Supervisor, Community Christmas Lunch
+        </p>
+        <p class="m-0">
+          <a href="mailto:xmaslunch@cch.org.au" class="underline font-bold">xmaslunch@cch.org.au</a>
+          <span> or </span>
+          <a href="tel:0410622309" class="underline font-bold">0410 622 309</a>
+        </p>
+      </div>
+
+      <!-- Right Half: Right-Aligned -->
+      <div class="w-full sm:w-1/2 text-left sm:text-right flex flex-col items-start sm:items-end justify-center gap-1.5">
+        <a href="https://cch.org.au" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 border border-black bg-white/90 px-3 py-1.5 rounded-lg hover:bg-[#fff4de]" aria-label="Castlemaine Community House">
+          <!-- Crisp inline SVG emblem for Castlemaine Community House -->
+          <svg width="24" height="24" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="1" y="1" width="30" height="30" rx="6" fill="#f1cf42" stroke="#000000" stroke-width="2" />
+            <path d="M6 16L16 8L26 16V25H6V16Z" fill="#fff4de" stroke="#000000" stroke-width="2" />
+            <rect x="13" y="18" width="6" height="7" fill="#f1cf42" stroke="#000000" stroke-width="1.5" />
+          </svg>
+          <span class="font-bold">Castlemaine Community House — cch.org.au</span>
+        </a>
+        <a href="https://cch.org.au/community-christmas-lunch" target="_blank" rel="noopener noreferrer" class="underline font-bold">
+          Community Christmas Lunch
+        </a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ==========================================================================
+       APPLICATION LOGIC — Live Wish List, Dropdowns, Validation & Confirmation
+       ========================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ------------------------------------------------------------------------
+         1. EXACT HANDOVER / DROP-OFF & PICK-UP SCHEDULES (dd mmm & 12-hour am/pm)
+         ------------------------------------------------------------------------ */
+      const SUNDRY_HANDOVER_OPTIONS = [
+        'Drop Off — Before Mon 21 Dec 3:00 pm (CCH)',
+        'Drop Off — Tue 22 Dec 3:00 pm — 7:00 pm (Town Hall)'
+      ];
+
+      const MENU_HANDOVER_OPTIONS = [
+        'Drop Off at Town Hall — Tue 22 Dec 3:00 pm — 7:00 pm',
+        'Drop Off at Town Hall — Wed 23 Dec 9:00 am — 3:00 pm',
+        'Drop Off at Town Hall — Wed 23 Dec 5:00 pm — 7:00 pm',
+        'Drop Off at Town Hall — Thu 24 Dec 9:00 am — 12:00 pm',
+        'Drop Off at Town Hall — Thu 24 Dec 5:00 pm — 7:00 pm',
+        'Pick Up by Volunteers — Wed 23 Dec 9:00 am — 3:00 pm',
+        'Pick Up by Volunteers — Thu 24 Dec 9:00 am — 12:00 pm'
+      ];
+
+      /* ------------------------------------------------------------------------
+         2. FALLBACK SAMPLE DATASET (Used if Google Sheet is offline/private)
+         ------------------------------------------------------------------------ */
+      const DEFAULT_WISH_LIST = [
+        // Sub-section A — Sundry and Pantry Items
+        { id: 'sp-1', category: 'Sundry', name: 'Biodegradable Takeaway Containers (750 ml)', requiredQty: 300, pledgedQty: 0, unit: 'containers', status: 'Awaiting Assignment', selectedQty: 0, handoverSchedule: SUNDRY_HANDOVER_OPTIONS[0] },
+        { id: 'sp-2', category: 'Sundry', name: 'Heavy-Duty Aluminium Foil Rolls (44 cm)', requiredQty: 12, pledgedQty: 0, unit: 'rolls', status: 'Awaiting Assignment', selectedQty: 0, handoverSchedule: SUNDRY_HANDOVER_OPTIONS[0] },
+        { id: 'sp-3', category: 'Sundry', name: 'Compostable Cutlery Packs & Napkins', requiredQty: 300, pledgedQty: 0, unit: 'packs', status: 'Awaiting Assignment', selectedQty: 0, handoverSchedule: SUNDRY_HANDOVER_OPTIONS[0] },
+        { id: 'sp-4', category: 'Sundry', name: 'Extra Virgin Olive Oil (4 L Tins)', requiredQty: 6, pledgedQty: 0, unit: 'tins', status: 'Awaiting Assignment', selectedQty: 0, handoverSchedule: SUNDRY_HANDOVER_OPTIONS[0] },
+        { id: 'sp-5', category: 'Sundry', name: 'Long-Life Oat & Soy Alternative Milk (1 L)', requiredQty: 36, pledgedQty: 0, unit: 'cartons', status: 'Awaiting Assignment', selectedQty: 0, handoverSchedule: SUNDRY_HANDOVER_OPTIONS[0] },
+        { id: 'sp-6', category: 'Sundry', name: 'Arborio Rice & Quinoa Dry Bulk (5 kg)', requiredQty: 8, pledgedQty: 0, unit: 'bags', status: 'Awaiting Assignment', selectedQty: 0, handoverSchedule: SUNDRY_HANDOVER_OPTIONS[0] },
+        { id: 'sp-7', category: 'Sundry', name: 'Roasted Almonds, Walnuts & Pepitas (1 kg)', requiredQty: 10, pledgedQty: 0, unit: 'bags', status: 'Awaiting Assignment', selectedQty: 0, handoverSchedule: SUNDRY_HANDOVER_OPTIONS[0] },
+
+        // Sub-section B — Menu Items
+        { id: 'mn-1', category: 'Menu', name: 'Free-Range Roast Turkey Breast / Rolled Roast', requiredQty: 25, pledgedQty: 0, unit: 'kg', status: 'Awaiting Assignment', selectedQty: 0, prepType: 'Ready to Serve', handoverSchedule: MENU_HANDOVER_OPTIONS[0] },
+        { id: 'mn-2', category: 'Menu', name: 'Glazed Leg Ham (Boneless)', requiredQty: 20, pledgedQty: 0, unit: 'kg', status: 'Awaiting Assignment', selectedQty: 0, prepType: 'Ready to Serve', handoverSchedule: MENU_HANDOVER_OPTIONS[0] },
+        { id: 'mn-3', category: 'Menu', name: 'Vegan & Gluten-Free Nut Roast / Lentil Wellington', requiredQty: 60, pledgedQty: 0, unit: 'portions', status: 'Awaiting Assignment', selectedQty: 0, prepType: 'Ready to Serve', handoverSchedule: MENU_HANDOVER_OPTIONS[0] },
+        { id: 'mn-4', category: 'Menu', name: 'Fresh Mixed Salad Greens & Herbs', requiredQty: 25, pledgedQty: 0, unit: 'kg', status: 'Awaiting Assignment', selectedQty: 0, prepType: 'Raw Ingredients', handoverSchedule: MENU_HANDOVER_OPTIONS[0] },
+        { id: 'mn-5', category: 'Menu', name: 'Sourdough & Gluten-Free Dinner Rolls', requiredQty: 300, pledgedQty: 0, unit: 'rolls', status: 'Awaiting Assignment', selectedQty: 0, prepType: 'Ready to Serve', handoverSchedule: MENU_HANDOVER_OPTIONS[0] },
+        { id: 'mn-6', category: 'Menu', name: 'Festive Plum Pudding & Dairy-Free Custard', requiredQty: 250, pledgedQty: 0, unit: 'serves', status: 'Awaiting Assignment', selectedQty: 0, prepType: 'Ready to Serve', handoverSchedule: MENU_HANDOVER_OPTIONS[0] },
+        { id: 'mn-7', category: 'Menu', name: 'House-Made Hummus, Tzatziki & Cranberry Relish', requiredQty: 18, pledgedQty: 0, unit: 'tubs (1 kg)', status: 'Awaiting Assignment', selectedQty: 0, prepType: 'Ready to Serve', handoverSchedule: MENU_HANDOVER_OPTIONS[0] }
+      ];
+
+      let wishListItems = JSON.parse(JSON.stringify(DEFAULT_WISH_LIST));
+      const DEFAULT_SHEET_ID = '1RleMJ93arijjs7FeS4Us4hQHi0ZjMIBjwIVTCDKx_pw';
+      const DEFAULT_SHEET_GID = '0';
+      const connectedSheetInput = 'https://docs.google.com/spreadsheets/d/' + DEFAULT_SHEET_ID + '/edit?gid=' + DEFAULT_SHEET_GID + '#gid=' + DEFAULT_SHEET_GID;
+      const SHEET_SYNC_INTERVAL_MS = 180000; // Sync silently every 3 minutes
+      let pollTimerId = null;
+
+      /* ------------------------------------------------------------------------
+         3. DOM ELEMENT REFERENCES
+         ------------------------------------------------------------------------ */
+      const sundryTableBody = document.getElementById('sundryTableBody');
+      const menuTableBody = document.getElementById('menuTableBody');
+      const livePledgeSummaryText = document.getElementById('livePledgeSummaryText');
+      const formFeedbackBox = document.getElementById('formFeedbackBox');
+      const pledgeForm = document.getElementById('pledgeForm');
+      const donorNotes = document.getElementById('donorNotes');
+      const wordCountDisplay = document.getElementById('wordCountDisplay');
+      const thankYouConfirmation = document.getElementById('thankYouConfirmation');
+      const confirmedDonorDetails = document.getElementById('confirmedDonorDetails');
+      const confirmedItemsBody = document.getElementById('confirmedItemsBody');
+      const sendDonorReceiptLink = document.getElementById('sendDonorReceiptLink');
+      const reopenKitchenMailtoLink = document.getElementById('reopenKitchenMailtoLink');
+      const copyConfirmationBtn = document.getElementById('copyConfirmationBtn');
+      const copyFeedbackText = document.getElementById('copyFeedbackText');
+
+      /* ------------------------------------------------------------------------
+         4. HELPER UTILITIES
+         ------------------------------------------------------------------------ */
+      function getRemainingQty(item) {
+        return Math.max(0, item.requiredQty - item.pledgedQty);
+      }
+
+      function computeStatus(item) {
+        return getRemainingQty(item) > 0 ? 'Awaiting Assignment' : 'Assigned';
+      }
+
+      function countWords(str) {
+        const trimmed = str.trim();
+        if (!trimmed) return 0;
+        return trimmed.split(/\s+/).length;
+      }
+
+      function enforceWordLimit(textarea, maxWords) {
+        const text = textarea.value;
+        const words = text.trim().split(/\s+/).filter(Boolean);
+        if (words.length > maxWords) {
+          textarea.value = words.slice(0, maxWords).join(' ');
+        }
+        const currentCount = countWords(textarea.value);
+        wordCountDisplay.textContent = currentCount + ' / ' + maxWords + ' words';
+      }
+
+      function showFeedback(message, isError) {
+        formFeedbackBox.textContent = message;
+        formFeedbackBox.classList.remove('hidden');
+        formFeedbackBox.style.backgroundColor = isError ? '#fff4de' : '#ffffff';
+        formFeedbackBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      function hideFeedback() {
+        formFeedbackBox.classList.add('hidden');
+        formFeedbackBox.textContent = '';
+      }
+
+      /* ------------------------------------------------------------------------
+         5. RENDER WISH LIST TABLES (Sub-section A: Sundry & Sub-section B: Menu)
+         ------------------------------------------------------------------------ */
+      function updateLivePledgeSummary() {
+        const selected = wishListItems.filter(function (item) {
+          return Number(item.selectedQty) > 0;
+        });
+
+        if (selected.length === 0) {
+          livePledgeSummaryText.textContent = 'No wish list items selected yet — tick an item or enter a pledge quantity in Section 6 above to include items in your submission.';
+          return;
+        }
+
+        const parts = selected.map(function (item) {
+          const prepLabel = item.category === 'Menu' ? ' (' + item.prepType + ')' : '';
+          return item.name + prepLabel + ' — ' + item.selectedQty + ' ' + item.unit + ' [' + item.handoverSchedule + ']';
+        });
+
+        livePledgeSummaryText.textContent = 'Selected (' + selected.length + ' item' + (selected.length > 1 ? 's' : '') + '): ' + parts.join(' | ');
+      }
+
+      function renderWishList() {
+        sundryTableBody.innerHTML = '';
+        menuTableBody.innerHTML = '';
+
+        const sundryItems = wishListItems.filter(function (item) {
+          return item.category === 'Sundry';
+        });
+
+        const menuItems = wishListItems.filter(function (item) {
+          return item.category === 'Menu';
+        });
+
+        // Render Sub-section A — Sundry and Pantry Items
+        if (sundryItems.length === 0) {
+          const emptyRow = document.createElement('tr');
+          emptyRow.innerHTML = '<td colspan="6" class="p-4 text-center font-bold">All sundry and pantry items are currently assigned — thank you!</td>';
+          sundryTableBody.appendChild(emptyRow);
+        } else {
+          sundryItems.forEach(function (item) {
+            const remaining = getRemainingQty(item);
+            const statusText = computeStatus(item);
+            const isChecked = Number(item.selectedQty) > 0;
+            const tr = document.createElement('tr');
+            tr.className = 'border-b border-black';
+
+            const optionsHtml = SUNDRY_HANDOVER_OPTIONS.map(function (opt) {
+              const sel = item.handoverSchedule === opt ? 'selected' : '';
+              return '<option value="' + opt + '" ' + sel + '>' + opt + '</option>';
+            }).join('');
+
+            tr.innerHTML =
+              '<td data-label="Select Item" class="p-2 border-r border-black text-center">' +
+                '<input type="checkbox" ' + (isChecked ? 'checked' : '') + ' ' + (remaining === 0 ? 'disabled' : '') + ' data-id="' + item.id + '" class="w-4 h-4 accent-black item-select-checkbox" aria-label="Select ' + item.name + '" />' +
+              '</td>' +
+              '<td data-label="Item Name" class="p-2 border-r border-black font-bold">' + item.name + '</td>' +
+              '<td data-label="Quantity Needed" class="p-2 border-r border-black">' + remaining + ' ' + item.unit + ' (of ' + item.requiredQty + ')</td>' +
+              '<td data-label="Status" class="p-2 border-r border-black"><span class="inline-block px-1.5 py-0 bg-[#fff4de] border border-black rounded font-bold">' + statusText + '</span></td>' +
+              '<td data-label="Your Pledge Qty" class="p-2 border-r border-black">' +
+                '<input type="number" min="0" max="' + remaining + '" value="' + (item.selectedQty || 0) + '" data-id="' + item.id + '" class="ccl-input item-qty-input" aria-label="Pledge quantity for ' + item.name + '" />' +
+              '</td>' +
+              '<td data-label="Handover / Drop-Off Schedule" class="p-2">' +
+                '<select data-id="' + item.id + '" class="ccl-select item-schedule-select" aria-label="Handover schedule for ' + item.name + '">' + optionsHtml + '</select>' +
+              '</td>';
+
+            sundryTableBody.appendChild(tr);
+          });
+        }
+
+        // Render Sub-section B — Menu Items
+        if (menuItems.length === 0) {
+          const emptyRow = document.createElement('tr');
+          emptyRow.innerHTML = '<td colspan="7" class="p-3 text-center font-bold">All menu items are currently assigned — thank you!</td>';
+          menuTableBody.appendChild(emptyRow);
+        } else {
+          menuItems.forEach(function (item) {
+            const remaining = getRemainingQty(item);
+            const statusText = computeStatus(item);
+            const isChecked = Number(item.selectedQty) > 0;
+            const tr = document.createElement('tr');
+            tr.className = 'border-b border-black';
+
+            const optionsHtml = MENU_HANDOVER_OPTIONS.map(function (opt) {
+              const sel = item.handoverSchedule === opt ? 'selected' : '';
+              return '<option value="' + opt + '" ' + sel + '>' + opt + '</option>';
+            }).join('');
+
+            tr.innerHTML =
+              '<td data-label="Select Item" class="p-2 border-r border-black text-center">' +
+                '<input type="checkbox" ' + (isChecked ? 'checked' : '') + ' ' + (remaining === 0 ? 'disabled' : '') + ' data-id="' + item.id + '" class="w-4 h-4 accent-black item-select-checkbox" aria-label="Select ' + item.name + '" />' +
+              '</td>' +
+              '<td data-label="Item Name" class="p-2 border-r border-black font-bold">' + item.name + '</td>' +
+              '<td data-label="Quantity Needed" class="p-2 border-r border-black">' + remaining + ' ' + item.unit + ' (of ' + item.requiredQty + ')</td>' +
+              '<td data-label="Status" class="p-2 border-r border-black"><span class="inline-block px-1.5 py-0 bg-[#fff4de] border border-black rounded font-bold">' + statusText + '</span></td>' +
+              '<td data-label="Your Pledge Qty" class="p-2 border-r border-black">' +
+                '<input type="number" min="0" max="' + remaining + '" value="' + (item.selectedQty || 0) + '" data-id="' + item.id + '" class="ccl-input item-qty-input" aria-label="Pledge quantity for ' + item.name + '" />' +
+              '</td>' +
+              '<td data-label="Preparation Option" class="p-2 border-r border-black">' +
+                '<select data-id="' + item.id + '" class="ccl-select menu-prep-select" aria-label="Preparation option for ' + item.name + '">' +
+                  '<option value="Ready to Serve" ' + (item.prepType === 'Ready to Serve' ? 'selected' : '') + '>Ready to Serve</option>' +
+                  '<option value="Raw Ingredients" ' + (item.prepType === 'Raw Ingredients' ? 'selected' : '') + '>Raw Ingredients</option>' +
+                '</select>' +
+              '</td>' +
+              '<td data-label="Handover / Drop-Off or Pick-Up Schedule" class="p-2">' +
+                '<select data-id="' + item.id + '" class="ccl-select item-schedule-select" aria-label="Handover schedule for ' + item.name + '">' + optionsHtml + '</select>' +
+              '</td>';
+
+            menuTableBody.appendChild(tr);
+          });
+        }
+
+        attachTableListeners();
+        updateLivePledgeSummary();
+      }
+
+      function attachTableListeners() {
+        // Checkbox quick toggle (defaults to remaining needed qty when ticked)
+        document.querySelectorAll('.item-select-checkbox').forEach(function (checkbox) {
+          checkbox.addEventListener('change', function () {
+            const item = wishListItems.find(function (x) { return x.id === checkbox.dataset.id; });
+            if (!item) return;
+            const remaining = getRemainingQty(item);
+            item.selectedQty = checkbox.checked ? remaining : 0;
+            renderWishList();
+          });
+        });
+
+        // Pledge Quantity Number Input
+        document.querySelectorAll('.item-qty-input').forEach(function (input) {
+          input.addEventListener('input', function () {
+            const item = wishListItems.find(function (x) { return x.id === input.dataset.id; });
+            if (!item) return;
+            const maxVal = getRemainingQty(item);
+            let val = parseInt(input.value, 10);
+            if (isNaN(val) || val < 0) val = 0;
+            if (val > maxVal) {
+              val = maxVal;
+              input.value = val;
+            }
+            item.selectedQty = val;
+
+            // Sync sibling checkbox state
+            const row = input.closest('tr');
+            if (row) {
+              const cb = row.querySelector('.item-select-checkbox');
+              if (cb) cb.checked = val > 0;
+            }
+            updateLivePledgeSummary();
+          });
+        });
+
+        // Menu Preparation Option (Ready to Serve vs Raw Ingredients)
+        document.querySelectorAll('.menu-prep-select').forEach(function (select) {
+          select.addEventListener('change', function () {
+            const item = wishListItems.find(function (x) { return x.id === select.dataset.id; });
+            if (item) {
+              item.prepType = select.value;
+              updateLivePledgeSummary();
+            }
+          });
+        });
+
+        // Unified Handover / Drop-Off or Pick-Up Schedule Dropdown
+        document.querySelectorAll('.item-schedule-select').forEach(function (select) {
+          select.addEventListener('change', function () {
+            const item = wishListItems.find(function (x) { return x.id === select.dataset.id; });
+            if (item) {
+              item.handoverSchedule = select.value;
+              updateLivePledgeSummary();
+            }
+          });
+        });
+      }
+
+      /* ------------------------------------------------------------------------
+         6. LIVE GOOGLE SHEET CSV & GVIZ JSON POLLING (Every 3 minutes)
+         ------------------------------------------------------------------------ */
+      function extractSheetEndpoints(rawUrl) {
+        const clean = (rawUrl || '').trim();
+        const idMatch = clean.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
+        const gidMatch = clean.match(/[?&#]gid=(\d+)/);
+        if (idMatch && idMatch[1]) {
+          const sheetId = idMatch[1];
+          const gid = gidMatch && gidMatch[1] ? gidMatch[1] : '0';
+          return {
+            csvUrl: 'https://docs.google.com/spreadsheets/d/' + sheetId + '/export?format=csv&gid=' + gid,
+            gvizUrl: 'https://docs.google.com/spreadsheets/d/' + sheetId + '/gviz/tq?tqx=out:json&gid=' + gid
+          };
+        }
+        return {
+          csvUrl: clean,
+          gvizUrl: ''
+        };
+      }
+
+      function parseCsvLine(line) {
+        const result = [];
+        let current = '';
+        let inQuotes = false;
+        for (let i = 0; i < line.length; i++) {
+          const ch = line[i];
+          if (ch === '"') {
+            inQuotes = !inQuotes;
+          } else if (ch === ',' && !inQuotes) {
+            result.push(current.trim());
+            current = '';
+          } else {
+            current += ch;
+          }
+        }
+        result.push(current.trim());
+        return result;
+      }
+
+      function mapRowsToWishList(rows) {
+        if (!rows || rows.length < 2) return [];
+
+        const currentSelections = {};
+        wishListItems.forEach(function (it) {
+          currentSelections[it.name.toLowerCase()] = {
+            selectedQty: it.selectedQty,
+            prepType: it.prepType,
+            handoverSchedule: it.handoverSchedule
+          };
+        });
+
+        const header = rows[0].map(function (h) { return String(h || '').toLowerCase().trim(); });
+        let catIdx = header.findIndex(function (h) { return h.indexOf('cat') > -1 || h.indexOf('type') > -1 || h.indexOf('section') > -1; });
+        let nameIdx = header.findIndex(function (h) { return h.indexOf('item') > -1 || h.indexOf('name') > -1 || h.indexOf('product') > -1 || h.indexOf('food') > -1; });
+        let qtyIdx = header.findIndex(function (h) { return h.indexOf('qty') > -1 || h.indexOf('quant') > -1 || h.indexOf('amount') > -1 || h.indexOf('need') > -1; });
+        let unitIdx = header.findIndex(function (h) { return h.indexOf('unit') > -1 || h.indexOf('measure') > -1 || h.indexOf('size') > -1; });
+        let statusIdx = header.findIndex(function (h) { return h.indexOf('status') > -1 || h.indexOf('assign') > -1 || h.indexOf('pledge') > -1 || h.indexOf('state') > -1; });
+
+        if (nameIdx === -1) nameIdx = header.length >= 2 ? 1 : 0;
+        if (catIdx === -1) catIdx = nameIdx === 0 ? -1 : 0;
+        if (qtyIdx === -1) qtyIdx = header.length >= 3 ? 2 : 1;
+        if (unitIdx === -1 && header.length >= 4) unitIdx = 3;
+        if (statusIdx === -1 && header.length >= 5) statusIdx = 4;
+
+        const parsedItems = [];
+        let activeCategory = 'Sundry';
+
+        for (let r = 1; r < rows.length; r++) {
+          const cols = rows[r];
+          if (!cols || cols.length === 0) continue;
+
+          const rowJoined = cols.join(' ').trim();
+          if (!rowJoined) continue;
+
+          const rawCatCell = catIdx >= 0 ? String(cols[catIdx] || '').trim() : '';
+          const rawNameCell = String(cols[nameIdx] || '').trim();
+
+          if (rawCatCell.toLowerCase().indexOf('menu') > -1 || rawNameCell.toLowerCase() === 'menu items' || rawNameCell.toLowerCase() === 'menu') {
+            activeCategory = 'Menu';
+            if (!cols[qtyIdx]) continue;
+          } else if (rawCatCell.toLowerCase().indexOf('sundry') > -1 || rawCatCell.toLowerCase().indexOf('pantry') > -1 || rawNameCell.toLowerCase().indexOf('sundry') > -1) {
+            activeCategory = 'Sundry';
+            if (!cols[qtyIdx]) continue;
+          }
+
+          const itemName = rawNameCell || rawCatCell;
+          if (!itemName) continue;
+
+          const lowerName = itemName.toLowerCase();
+          if (lowerName === 'other' || lowerName === 'seasonal surplus') continue;
+
+          const rawQtyStr = qtyIdx >= 0 ? String(cols[qtyIdx] || '').trim() : '';
+          const qtyMatch = rawQtyStr.match(/(\d+(?:\.\d+)?)/);
+          const requiredQty = qtyMatch ? Math.max(0, Math.round(parseFloat(qtyMatch[1]))) : 1;
+
+          let unit = unitIdx >= 0 ? String(cols[unitIdx] || '').trim() : '';
+          if (!unit && rawQtyStr) {
+            const unitPart = rawQtyStr.replace(/[\d.,]+/g, '').trim();
+            unit = unitPart || 'units';
+          }
+          if (!unit) unit = 'units';
+
+          const statusCol = statusIdx >= 0 ? String(cols[statusIdx] || '').trim().toLowerCase() : '';
+          const isAssigned = statusCol === 'assigned' || statusCol === 'fulfilled' || statusCol === 'complete' || statusCol === 'completed' || statusCol === 'yes' || (qtyMatch && requiredQty === 0);
+
+          const category = rawCatCell.toLowerCase().indexOf('menu') > -1
+            ? 'Menu'
+            : (rawCatCell.toLowerCase().indexOf('sundry') > -1 || rawCatCell.toLowerCase().indexOf('pantry') > -1 ? 'Sundry' : activeCategory);
+
+          const defaultSchedule = category === 'Menu' ? MENU_HANDOVER_OPTIONS[0] : SUNDRY_HANDOVER_OPTIONS[0];
+          const prev = currentSelections[itemName.toLowerCase()] || {};
+
+          parsedItems.push({
+            id: 'sheet-' + r,
+            category: category,
+            name: itemName,
+            requiredQty: requiredQty,
+            pledgedQty: isAssigned ? requiredQty : 0,
+            unit: unit,
+            status: isAssigned ? 'Assigned' : 'Awaiting Assignment',
+            selectedQty: Math.min(prev.selectedQty || 0, isAssigned ? 0 : requiredQty),
+            prepType: prev.prepType || 'Ready to Serve',
+            handoverSchedule: prev.handoverSchedule || defaultSchedule
+          });
+        }
+
+        return parsedItems;
+      }
+
+      async function fetchLiveGoogleSheet() {
+        if (!connectedSheetInput) return;
+        const endpoints = extractSheetEndpoints(connectedSheetInput);
+        let rows = [];
+
+        // 1. Primary attempt: Google CSV export endpoint
+        try {
+          const csvCacheBuster = (endpoints.csvUrl.indexOf('?') > -1 ? '&' : '?') + '_ts=' + Date.now();
+          const csvResp = await fetch(endpoints.csvUrl + csvCacheBuster);
+          if (csvResp.ok) {
+            const csvText = await csvResp.text();
+            if (csvText && csvText.indexOf('<!DOCTYPE html>') === -1) {
+              rows = csvText
+                .split(/\r?\n/)
+                .filter(function (l) { return l.trim().length > 0; })
+                .map(parseCsvLine);
+            }
+          }
+        } catch (csvErr) {
+          // Proceed to GViz JSON fallback
+        }
+
+        // 2. Fallback attempt: Google Visualization (GViz) JSON endpoint
+        if (rows.length < 2 && endpoints.gvizUrl) {
+          try {
+            const gvizResp = await fetch(endpoints.gvizUrl + '&_ts=' + Date.now());
+            if (gvizResp.ok) {
+              const rawText = await gvizResp.text();
+              const jsonMatch = rawText.match(/google\.visualization\.Query\.setResponse\(([\s\S]*)\);?/);
+              if (jsonMatch && jsonMatch[1]) {
+                const payload = JSON.parse(jsonMatch[1]);
+                const table = payload.table;
+                if (table && table.rows) {
+                  const headerRow = (table.cols || []).map(function (c) { return c.label || c.id || ''; });
+                  rows.push(headerRow);
+                  table.rows.forEach(function (r) {
+                    const cells = (r.c || []).map(function (cell) {
+                      if (!cell) return '';
+                      return cell.f !== undefined && cell.f !== null ? String(cell.f) : (cell.v !== undefined && cell.v !== null ? String(cell.v) : '');
+                    });
+                    rows.push(cells);
+                  });
+                }
+              }
+            }
+          } catch (gvizErr) {
+            // Retain fallback sample dataset if offline/CORS-restricted
+          }
+        }
+
+        const parsedItems = mapRowsToWishList(rows);
+        if (parsedItems.length > 0) {
+          wishListItems = parsedItems;
+          renderWishList();
+        }
+      }
+
+      /* ------------------------------------------------------------------------
+         7. HEADER IMAGE SWAP & SECTION 4 IMPORTANT NOTES AUTHOR IMAGE SLOT
+         ------------------------------------------------------------------------ */
+      const headerImageInput = document.getElementById('headerImageInput');
+      const customHeaderImg = document.getElementById('customHeaderImg');
+      const defaultHeaderSvg = document.getElementById('defaultHeaderSvg');
+      const resetHeaderBtn = document.getElementById('resetHeaderBtn');
+
+      if (headerImageInput && customHeaderImg && defaultHeaderSvg) {
+        headerImageInput.addEventListener('change', function (e) {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = function (ev) {
+            customHeaderImg.src = ev.target.result;
+            customHeaderImg.classList.remove('hidden');
+            defaultHeaderSvg.classList.add('hidden');
+            if (resetHeaderBtn) resetHeaderBtn.classList.remove('hidden');
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      if (resetHeaderBtn && customHeaderImg && defaultHeaderSvg && headerImageInput) {
+        resetHeaderBtn.addEventListener('click', function () {
+          customHeaderImg.src = '';
+          customHeaderImg.classList.add('hidden');
+          defaultHeaderSvg.classList.remove('hidden');
+          resetHeaderBtn.classList.add('hidden');
+          headerImageInput.value = '';
+        });
+      }
+
+      // Section 4 Important Notes Author Image Slot
+      const importantNoteImageInput = document.getElementById('importantNoteImageInput');
+      const clearImportantNoteImageBtn = document.getElementById('clearImportantNoteImageBtn');
+      const importantNotesImage = document.getElementById('importantNotesImage');
+
+      if (importantNoteImageInput && importantNotesImage) {
+        importantNoteImageInput.addEventListener('change', function (e) {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = function (ev) {
+            importantNotesImage.src = ev.target.result;
+            importantNotesImage.classList.remove('hidden');
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      if (clearImportantNoteImageBtn && importantNoteImageInput && importantNotesImage) {
+        clearImportantNoteImageBtn.addEventListener('click', function () {
+          importantNoteImageInput.value = '';
+          importantNotesImage.src = '';
+          importantNotesImage.classList.add('hidden');
+        });
+      }
+
+      /* ------------------------------------------------------------------------
+         8. SECTION 7 FORM SUBMISSION, MAILTO GENERATION & THANK YOU CONFIRMATION
+         ------------------------------------------------------------------------ */
+      donorNotes.addEventListener('input', function () {
+        enforceWordLimit(donorNotes, 500);
+      });
+
+      document.getElementById('resetPledgeFormBtn').addEventListener('click', function () {
+        pledgeForm.reset();
+        wordCountDisplay.textContent = '0 / 500 words';
+        hideFeedback();
+      });
+
+      pledgeForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        hideFeedback();
+
+        const businessName = document.getElementById('donorBusinessName').value.trim();
+        const personName = document.getElementById('donorPersonName').value.trim();
+        const phone = document.getElementById('donorPhone').value.trim();
+        const email = document.getElementById('donorEmail').value.trim();
+        const notes = donorNotes.value.trim();
+
+        if (!businessName || !personName || !phone || !email) {
+          showFeedback('Please fill in all required contact fields — Business Name, Contact Person’s Name, Phone Number, and Email Address.', true);
+          return;
+        }
+
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailPattern.test(email)) {
+          showFeedback('Please enter a valid email address so we can send your itemised confirmation.', true);
+          return;
+        }
+
+        const pledgedItems = wishListItems.filter(function (item) {
+          return Number(item.selectedQty) > 0;
+        });
+
+        if (pledgedItems.length === 0) {
+          showFeedback('Please select a pledge quantity for at least one item in Section 6 — Our Wish List before submitting.', true);
+          return;
+        }
+
+        // Snapshot pledged items before updating live wish list quantities
+        const snapshotItems = pledgedItems.map(function (item) {
+          return {
+            category: item.category === 'Sundry' ? 'Sundry & Pantry' : 'Menu Item',
+            name: item.name,
+            qty: Number(item.selectedQty),
+            unit: item.unit,
+            prepType: item.category === 'Sundry' ? 'Pantry / Sundry' : item.prepType,
+            selectedSchedule: item.handoverSchedule
+          };
+        });
+
+        // Update live wish list state
+        pledgedItems.forEach(function (item) {
+          item.pledgedQty += Number(item.selectedQty);
+          item.selectedQty = 0;
+          item.status = computeStatus(item);
+        });
+        renderWishList();
+
+        // Build plain-text email bodies
+        const itemLines = snapshotItems.map(function (s, idx) {
+          return (idx + 1) + '. ' + s.name + ' (' + s.category + ') — ' + s.qty + ' ' + s.unit +
+            ' | Preparation: ' + s.prepType +
+            ' | Schedule: ' + s.selectedSchedule;
+        }).join('\n');
+
+        const kitchenEmailSubject = 'CCL 2026 Donation Pledge — ' + businessName + ' (' + personName + ')';
+        const kitchenEmailBody =
+          '2026 CASTLEMAINE COMMUNITY CHRISTMAS LUNCH — NEW DONATION PLEDGE\n' +
+          '=================================================================\n\n' +
+          'DONOR CONTACT DETAILS:\n' +
+          'Business Name: ' + businessName + '\n' +
+          'Contact Person’s Name: ' + personName + '\n' +
+          'Phone Number: ' + phone + '\n' +
+          'Email Address: ' + email + '\n\n' +
+          'ITEMISED DONATIONS PLEDGED & HANDOVER PREFERENCES:\n' +
+          itemLines + '\n\n' +
+          'NOTES:\n' +
+          (notes || 'None provided') + '\n';
+
+        const donorReceiptSubject = 'Confirmation — Your 2026 Castlemaine Community Christmas Lunch Donation';
+        const donorReceiptBody =
+          'Thank you for your generous donation to 2026 Castlemaine Community Christmas Lunch. Please see below an itemised list of donations you have pledged, and a confirmation of the pick-up / drop-off time you have selected.\n\n' +
+          'DONOR DETAILS:\n' +
+          'Business Name: ' + businessName + '\n' +
+          'Contact Person’s Name: ' + personName + '\n' +
+          'Phone Number: ' + phone + '\n' +
+          'Email Address: ' + email + '\n\n' +
+          'ITEMISED PLEDGE & HANDOVER SCHEDULE:\n' +
+          itemLines + '\n\n' +
+          'NOTES:\n' +
+          (notes || 'None provided') + '\n\n' +
+          'For any enquiries or amendments, please contact Yvonne Tang, Kitchen Supervisor, Community Christmas Lunch at xmaslunch@cch.org.au or 0410 622 309.\n';
+
+        const kitchenMailtoHref = 'mailto:xmaslunch@cch.org.au?subject=' + encodeURIComponent(kitchenEmailSubject) + '&body=' + encodeURIComponent(kitchenEmailBody);
+        const donorMailtoHref = 'mailto:' + encodeURIComponent(email) + '?cc=xmaslunch@cch.org.au&subject=' + encodeURIComponent(donorReceiptSubject) + '&body=' + encodeURIComponent(donorReceiptBody);
+
+        // Populate On-Screen Thank You Confirmation Section
+        confirmedDonorDetails.innerHTML =
+          '<p class="m-0"><strong>Business Name:</strong> ' + businessName + '</p>' +
+          '<p class="m-0"><strong>Contact Person’s Name:</strong> ' + personName + '</p>' +
+          '<p class="m-0"><strong>Phone Number:</strong> ' + phone + '</p>' +
+          '<p class="m-0"><strong>Email Address:</strong> ' + email + '</p>' +
+          '<p class="m-0"><strong>Notes:</strong> ' + (notes || 'None provided') + '</p>';
+
+        confirmedItemsBody.innerHTML = snapshotItems.map(function (s) {
+          return '<tr class="border-b border-black">' +
+            '<td data-label="Category" class="p-2.5 border-r border-black">' + s.category + '</td>' +
+            '<td data-label="Item" class="p-2.5 border-r border-black font-bold">' + s.name + '</td>' +
+            '<td data-label="Pledged Qty" class="p-2.5 border-r border-black">' + s.qty + ' ' + s.unit + '</td>' +
+            '<td data-label="Preparation" class="p-2.5 border-r border-black">' + s.prepType + '</td>' +
+            '<td data-label="Selected Handover Schedule" class="p-2.5 font-bold">' + s.selectedSchedule + '</td>' +
+          '</tr>';
+        }).join('');
+
+        sendDonorReceiptLink.href = donorMailtoHref;
+        reopenKitchenMailtoLink.href = kitchenMailtoHref;
+
+        copyConfirmationBtn.onclick = function () {
+          const tempArea = document.createElement('textarea');
+          tempArea.value = donorReceiptBody;
+          document.body.appendChild(tempArea);
+          tempArea.select();
+          document.execCommand('copy');
+          document.body.removeChild(tempArea);
+          copyFeedbackText.classList.remove('hidden');
+          setTimeout(function () {
+            copyFeedbackText.classList.add('hidden');
+          }, 3500);
+        };
+
+        thankYouConfirmation.classList.remove('hidden');
+        thankYouConfirmation.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+        // Open pre-populated mailto:xmaslunch@cch.org.au
+        window.location.href = kitchenMailtoHref;
+      });
+
+      /* ------------------------------------------------------------------------
+         9. INITIALISE ON LOAD & START AUTOMATIC LIVE SHEET SYNC
+         ------------------------------------------------------------------------ */
+      renderWishList();
+      fetchLiveGoogleSheet();
+      if (pollTimerId) clearInterval(pollTimerId);
+      pollTimerId = setInterval(fetchLiveGoogleSheet, SHEET_SYNC_INTERVAL_MS);
+    })();
+  </script>
+</body>
+</html>
